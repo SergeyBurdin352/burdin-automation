@@ -54,7 +54,13 @@
   .watch p{color:var(--muted);font-size:14.5px;margin-top:12px}
   .handle{display:inline-block;padding:15px 22px;border-radius:12px;border:1px solid var(--line);font-weight:700;font-size:16px}
   .handle small{color:var(--muted);font-weight:400}
+  .steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .steps4 figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .steps4 img{width:100%;border-radius:10px;display:block;aspect-ratio:390/600;object-fit:cover;object-position:top}
+  .steps4 figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
+  .steps4 figcaption b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
   @media(max-width:820px){
+    .steps4{grid-template-columns:repeat(2,1fr)}
     .watch{grid-template-columns:1fr}
     h1{font-size:38px} .lead{font-size:18px}
     .cases,.cases2,.steps,.facts{grid-template-columns:1fr}
@@ -106,6 +112,17 @@
       </div>
     </div>
   </div>
+</div></section>
+
+<section id="app"><div class="wrap">
+  <h2>How I build your delivery app</h2>
+  <div class="steps4">
+    <figure><img src="img/app-1-menu.jpg" alt="Menu screen" loading="lazy"><figcaption><b>1. Your menu</b>Categories, photos, prices, ingredients. You edit items yourself.</figcaption></figure>
+    <figure><img src="img/app-2-cart.jpg" alt="Cart screen" loading="lazy"><figcaption><b>2. Cart</b>Minimum order and free-delivery threshold built in.</figcaption></figure>
+    <figure><img src="img/app-3-checkout.jpg" alt="Checkout screen" loading="lazy"><figcaption><b>3. Checkout</b>Delivery time slots, address check, online payment.</figcaption></figure>
+    <figure><img src="img/app-4-telegram.jpg" alt="Telegram notification" loading="lazy"><figcaption><b>4. Order in Telegram</b>Every order lands with your staff instantly — no lost calls.</figcaption></figure>
+  </div>
+  <p style="color:var(--muted);font-size:14px;margin-top:18px">Demo build of a fictional restaurant. The same system runs daily for a real bakery. Interface in any language. <b style="color:var(--ink)">From $450, live in 2–3 weeks.</b></p>
 </div></section>
 
 <section id="cases"><div class="wrap">
