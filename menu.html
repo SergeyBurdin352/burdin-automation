@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning Bakery — QR menu demo</title>
+<style>
+  :root { --ink:#241c16; --accent:#a8542a; --soft:#f6ead8; }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif; background:#fffdf8; color:var(--ink); padding-bottom:120px; }
+  header { background:var(--ink); color:#fff; padding:26px 20px 20px; }
+  .logo { width:44px; height:44px; border:1.5px dashed rgba(255,255,255,.45); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:8px; line-height:1.15; text-align:center; color:rgba(255,255,255,.7); margin-bottom:14px; }
+  h1 { font-size:26px; line-height:1.1; font-weight:800; }
+  .sub { margin-top:6px; font-size:13px; color:rgba(255,255,255,.7); }
+  main { padding:20px; }
+  .cat { font-size:12px; letter-spacing:1.4px; text-transform:uppercase; color:var(--accent); font-weight:700; margin:22px 0 10px; }
+  .card { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 14px; background:#fff; border:1px solid #efe4d5; border-radius:14px; margin-bottom:10px; }
+  .name { font-size:15px; font-weight:600; }
+  .desc { font-size:12px; color:#8b7a69; margin-top:3px; }
+  .price { font-size:15px; font-weight:700; color:var(--accent); white-space:nowrap; }
+  .add { width:30px; height:30px; border-radius:50%; border:none; background:var(--accent); color:#fff; font-size:18px; line-height:1; }
+  .bar { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid #efe4d5; padding:12px 16px 18px; display:flex; gap:12px; align-items:center; }
+  .bar__sum { font-weight:700; font-size:15px; }
+  .bar__btn { flex:1; background:var(--accent); color:#fff; border:none; border-radius:12px; padding:14px; font-size:15px; font-weight:700; }
+  .done { position:fixed; inset:0; background:rgba(20,14,10,.6); display:flex; align-items:center; justify-content:center; padding:24px; }
+  .done[hidden] { display:none; }
+  .done__box { background:#fff; border-radius:16px; padding:20px; width:100%; max-width:360px; }
+  .done pre { font-family:inherit; font-size:14px; line-height:1.6; white-space:pre-wrap; margin:12px 0; }
+  .done p { font-size:12px; color:#8b7a69; margin-bottom:14px; }
+  .done .bar__btn { width:100%; }
+  .hint { font-size:12px; color:#8b7a69; text-align:center; margin-top:14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">YOUR<br>LOGO</div>
+  <h1>Morning Bakery</h1>
+  <div class="sub">Table 4 · open 8 am – 9 pm</div>
+</header>
+
+<main id="menu"></main>
+
+<div class="bar">
+  <div class="bar__sum">$0.00</div>
+  <button class="bar__btn">Place order</button>
+</div>
+<div class="hint">Demo QR menu, fictional bakery. In a live version the order goes to your Telegram.</div>
+<div class="done" hidden><div class="done__box"><b>New order · Table 4</b><pre></pre><p>This is a demo: nothing is sent. In a live version your staff get this message in Telegram.</p><button class="bar__btn">Close</button></div></div>
+
+<script>
+const MENU = {
+  "Bakery": [["Butter croissant", 3.5, "layered pastry, real butter"], ["Almond croissant", 4.5, "almond cream"], ["Cinnamon bun", 3.0, "caramel, cinnamon"], ["Sourdough loaf", 7.0, "wheat and rye, 700 g"]],
+  "Sweet": [["Cheesecake", 5.5, "cream cheese, shortbread base"], ["Pear tart", 5.0, "seasonal, with almonds"]],
+  "Drinks": [["Cappuccino", 4.0, "300 ml"], ["Flat white", 4.0, "200 ml"], ["Tea", 2.5, "400 ml"]],
+};
+const main = document.getElementById('menu');
+const order = new Map();
+const money = v => '$' + v.toFixed(2);
+const total = () => [...order.values()].reduce((s, o) => s + o.qty * o.price, 0);
+for (const [cat, items] of Object.entries(MENU)) {
+  const h = document.createElement('div'); h.className='cat'; h.textContent=cat; main.appendChild(h);
+  for (const [name, price, desc] of items) {
+    const card = document.createElement('div'); card.className='card';
+    card.innerHTML = `<div><div class="name">${name}</div><div class="desc">${desc}</div></div>
+      <div style="display:flex;align-items:center;gap:10px"><div class="price">${money(price)}</div><button class="add" aria-label="Add ${name}">+</button></div>`;
+    card.querySelector('.add').onclick = () => {
+      const o = order.get(name) || { qty: 0, price }; o.qty++; order.set(name, o);
+      document.querySelector('.bar__sum').textContent = money(total());
+      card.style.borderColor = '#a8542a';
+      setTimeout(()=>card.style.borderColor='#efe4d5', 400);
+    };
+    main.appendChild(card);
+  }
+}
+const done = document.querySelector('.done');
+document.querySelector('.bar .bar__btn').onclick = () => {
+  done.querySelector('pre').textContent = order.size
+    ? [...order].map(([n, o]) => `${o.qty} × ${n} — ${money(o.qty * o.price)}`).join('\n') + `\nTotal: ${money(total())}`
+    : 'Your order is empty. Tap + to add items.';
+  done.hidden = false;
+};
+done.querySelector('button').onclick = () => done.hidden = true;
+</script>
+</body>
+</html>
