@@ -66,6 +66,12 @@
     .cases,.cases2,.steps,.facts{grid-template-columns:1fr}
     .hero{padding:52px 24px 40px}
   }
+  .reels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .reels figure{margin:0}
+  .reels video{width:100%;aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line);background:#000;display:block}
+  .reels figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
+  .reels figcaption b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+  @media(max-width:720px){.reels{grid-template-columns:1fr;max-width:340px;margin:0 auto}}
 </style>
 </head>
 <body>
@@ -94,6 +100,25 @@
       <p>Full walkthrough: how I built a café order bot with AI in one evening — without writing code myself.</p>
     </div>
   </div>
+</div></section>
+
+<section id="bots"><div class="wrap">
+  <h2>Telegram bots in action</h2>
+  <div class="reels">
+    <figure>
+      <video src="bot-clinic.mp4" poster="bot-clinic-poster.jpg" controls playsinline preload="none"></video>
+      <figcaption><b>Dental clinic</b>Answers patients at night and passes booking requests to the front desk.</figcaption>
+    </figure>
+    <figure>
+      <video src="bot-property.mp4" poster="bot-property-poster.jpg" controls playsinline preload="none"></video>
+      <figcaption><b>Property developer</b>Answers buyers after hours and collects their requests.</figcaption>
+    </figure>
+    <figure>
+      <video src="bot-trainer.mp4" poster="bot-trainer-poster.jpg" controls playsinline preload="none"></video>
+      <figcaption><b>Staff trainer</b>New front-desk staff practise guest conversations inside Telegram.</figcaption>
+    </figure>
+  </div>
+  <p style="color:var(--muted);font-size:14px;margin-top:18px">Demos with fictional businesses. AI-made footage and voice.</p>
 </div></section>
 
 <section id="mascot"><div class="wrap">
